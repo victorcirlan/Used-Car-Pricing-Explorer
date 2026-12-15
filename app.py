@@ -316,7 +316,7 @@ def _show_actual_vs_predicted(models: PricingModels) -> None:
     st.subheader("Actual vs Predicted Asking Price")
     st.caption(
         f"The charts show the same sample of {len(models.test_sample):,} held-out listings used for testing both models. The dashed line represents perfect predictions. "
-        f"Points above the line are under-predictions, and points below the line are over-predictions. "
+        f"Points above the line are over-predictions, and points below the line are under-predictions. "
     )
     predicted_price = "Predicted asking price"
     upper = float(models.test_sample.max().max())
