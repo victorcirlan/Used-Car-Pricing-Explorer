@@ -1,5 +1,11 @@
-streamlit
+# UPDATED: Streamlit version range supports the stateful modeling tabs and app tests.
+streamlit>=1.65,<2
 pandas
 kagglehub
 matplotlib
 seaborn
+
+# ADDED: Interactive model charts, numerical operations, and regression pipelines.
+altair>=5,<7
+numpy
+scikit-learn>=1.4,<2
