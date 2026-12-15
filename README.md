@@ -104,8 +104,7 @@ The application caches the cleaned data using Streamlit.
 ## Replication
 **Updated in this revision**
 
-The expanded Midterm notebook preserves the original exploration and marks the app reproduction cells **ADDED**. The added analysis includes the missing-value and duplicate audits, an asking-price histogram with cutoffs, the cleaned distributions, preprocessing, and both price models. [Open the expanded Midterm notebook](notebooks/analysis%20notebook.ipynb)
-
+The expanded Midterm notebook preserves the original exploration and marks the app reproduction cells **ADDED**. The added analysis includes the missing-value and duplicate audits, an asking-price histogram with cutoffs, the cleaned distributions, preprocessing, and both price models. [Open the analysis notebook](analysis%20notebook.ipynb)
 Open it in Jupyter with a Python 3.12 kernel and run the added section from its setup cell. The notebook lists the package versions used for verification and pins the Kaggle dataset to version 11. Kagglehub downloads the CSV on first run and reuses its local cache. The Streamlit app retrieves the latest available snapshot and uses the year it runs, so its results can vary when the source data or environment changes.
 
 With version 11, cleaning retained **168,934** of **295,451** raw listings. The price and mileage bounds plus the duplicate rule removed **111,404 listings (37.7%)**. The two models used the same **33,787** held-out listings.
