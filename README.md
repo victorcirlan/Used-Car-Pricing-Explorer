@@ -12,11 +12,16 @@ understand how prices vary by manufacturer, mileage, vehicle age, and state. It 
 
 3. What are the summary statistics and correlations for price, mileage, and vehicle age?
 
+**Added** 
+1.	Can a six-feature model predict the held-out asking price of a vehicle somewhat accurately?
+
+2.	How much better can the nonlinear model capture associations within the data?
+
 ## DataSet
 - Source: https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/data
 - Unit of observation: One Craigslist vehicle listing before cleaning (not a completed sale or necessarily one unique vehicle)
 - Data access: The application uses kagglehub to download the public dataset and reads `vehicles.csv`; the raw csv is not included in the repository
-- Size: There are 26 columns with 426,880 rows in the original dataset.
+- **Updated** The original project snapshot had 426,880 rows and 26 columns. The reproducibility notebook uses the version 11 snapshot, which had 295,451 rows and 41 columns before cleaning. [Kaggle version 11](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/versions/11)
 
 ## Application Features
 |Tab| What it contains|
@@ -26,6 +31,11 @@ understand how prices vary by manufacturer, mileage, vehicle age, and state. It 
 |Interactive Explorer| Mileage versus price scatterplot and a table of matching listings.|
 |Statistical Analysis| Data-cleaning record counts, descriptive statistics, and correlation heatmap|
 |Limitations & Insights| Interpretation guidance, findings, and analytical limitations.| 
+|**Added · Price Prediction**| Held-out model metrics, actual-versus-predicted charts, and a form for historical asking-price estimates with model choices by manufacturer and a condition input.|
+|**Added · Regression Analysis**| Log-price coefficients, adjusted percentage differences for age and mileage, manufacturer, state, and condition comparisons, vehicle-model comparisons within a manufacturer, and held-out performance for both regressions.|
+
+**Updated** The sidebar filters the exploratory views. Both modeling tabs use the entire cleaned dataset.
+
 
 ## Data Preparation
 The app reports how many records remain and how many are removed at each major cleaning step in the 4th tab of the app:
@@ -38,6 +48,8 @@ The app reports how many records remain and how many are removed at each major c
 
 The filters are project-specific choices for exploratory analysis, **not universal rules** for determining whether a listing is valid.
 
+**Added in this update**
+Both models use only `df_clean` from `load_clean_data()`. They predict `price` from `vehicle_age`, `odometer`, `manufacturer`, `state`, `model`, and `condition`. A single shuffled `train_test_split(test_size=0.20, random_state=42)` supplies the 80% training set and the 20% test set. Categories and model parameters are fitted on the training rows. Kagglehub supplies the data automatically.
 
 ## Setup and Run
 
@@ -90,7 +102,18 @@ The application caches the cleaned data using Streamlit.
 
 
 ## Replication
-The source dataset is downloaded programmatically rather than committed to GitHub. The precise results can depend on the dataset version returned by Kagglehub, library versions, and date-based year check. The version used when creating this application was Version 10. 
+**Updated in this revision**
+
+The expanded Midterm notebook preserves the original exploration and marks the app reproduction cells **ADDED**. The added analysis includes the missing-value and duplicate audits, an asking-price histogram with cutoffs, the cleaned distributions, preprocessing, and both price models. [Open the expanded Midterm notebook](notebooks/midterm-cmse-expanded.ipynb)
+
+Open it in Jupyter with a Python 3.12 kernel and run the added section from its setup cell. The notebook lists the package versions used for verification and pins the Kaggle dataset to version 11. Kagglehub downloads the CSV on first run and reuses its local cache. The Streamlit app retrieves the latest available snapshot and uses the year it runs, so its results can vary when the source data or environment changes.
+
+With version 11, cleaning retained **168,934** of **295,451** raw listings. The price and mileage bounds plus the duplicate rule removed **111,404 listings (37.7%)**. The two models used the same **33,787** held-out listings.
+
+| Model | MAE | RMSE | R² |
+| --- | ---: | ---: | ---: |
+| Log-price linear regression | $5,224.25 | $8,972.04 | 0.5155 |
+| Histogram gradient boosting | $4,300.17 | $7,213.82 | 0.6868 |
 
 ## Key Limitations
 - Listing prices are seller asking prices, not transaction amounts.
